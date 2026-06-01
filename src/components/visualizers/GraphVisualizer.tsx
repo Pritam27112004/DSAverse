@@ -201,24 +201,38 @@ function VisualizerInner() {
   }, [nodes, edges]);
 
   // 3. Adjacency Matrix
-  const sortedNodeIds = useMemo(() => nodes.map(n => n.id).sort(), [nodes]);
-  const adjMatrix = useMemo(() => {
-    const matrix: (number | string)[][] = Array(nodes.length).fill(0).map(() => Array(nodes.length).fill(0));
-    const idToIndex = sortedNodeIds.reduce((acc, id, idx) => ({ ...acc, [id]: idx }), {} as Record<string, number>);
-    
-    edges.forEach(e => {
-      const srcIdx = idToIndex[e.source];
-      const tgtIdx = idToIndex[e.target];
-      if (srcIdx !== undefined && tgtIdx !== undefined) {
-        const val = isWeighted ? (e.label || "1") : 1;
-        matrix[srcIdx][tgtIdx] = val;
-        if (!isDirected) {
-          matrix[tgtIdx][srcIdx] = val;
-        }
+ // 3. Adjacency Matrix
+const sortedNodeIds = useMemo(() => nodes.map(n => n.id).sort(), [nodes]);
+
+const adjMatrix = useMemo(() => {
+  const matrix: (number | string)[][] = Array(nodes.length)
+    .fill(0)
+    .map(() => Array(nodes.length).fill(0));
+
+  const idToIndex = sortedNodeIds.reduce(
+    (acc, id, idx) => ({ ...acc, [id]: idx }),
+    {} as Record<string, number>
+  );
+
+  edges.forEach((e) => {
+    const srcIdx = idToIndex[e.source];
+    const tgtIdx = idToIndex[e.target];
+
+    if (srcIdx !== undefined && tgtIdx !== undefined) {
+      const val: string | number = isWeighted
+        ? String(e.label ?? "1")
+        : 1;
+
+      matrix[srcIdx][tgtIdx] = val;
+
+      if (!isDirected) {
+        matrix[tgtIdx][srcIdx] = val;
       }
-    });
-    return matrix;
-  }, [edges, sortedNodeIds, isDirected, isWeighted]);
+    }
+  });
+
+  return matrix;
+}, [edges, sortedNodeIds, isDirected, isWeighted]);
 
   // --- DYNAMIC STYLING BASED ON STATE ---
   
