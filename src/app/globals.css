@@ -3,24 +3,60 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  --dsa-blue: #2563EB;
+  --dsa-red: #EF4444;
+  --dsa-green: #22C55E;
+  --dsa-purple: #9333EA;
+  --dsa-orange: #F97316;
+  --dsa-yellow: #FACC15;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-hand: var(--font-kalam);
+  
+  --color-dsa-blue: var(--dsa-blue);
+  --color-dsa-red: var(--dsa-red);
+  --color-dsa-green: var(--dsa-green);
+  --color-dsa-purple: var(--dsa-purple);
+  --color-dsa-orange: var(--dsa-orange);
+  --color-dsa-yellow: var(--dsa-yellow);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* Light grid background for notebook feel */
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Notebook styling utilities */
+@layer utilities {
+  .sketch-border {
+    border: 2px solid var(--foreground);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+  .sketch-border-blue {
+    border: 2px solid var(--dsa-blue);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+  .sketch-border-red {
+    border: 2px solid var(--dsa-red);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+  .sketch-border-green {
+    border: 2px solid var(--dsa-green);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
+  .sketch-border-purple {
+    border: 2px solid var(--dsa-purple);
+    border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  }
 }
